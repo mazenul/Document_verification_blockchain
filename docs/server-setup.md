@@ -30,14 +30,9 @@ Run the server:
 python server.py
 ```
 
-You should see output like:
+You should see:
 ```
-======================================================================
-Blockchain Document Verification Server
-======================================================================
-Server starting at: http://localhost:5000
-Press CTRL+C to stop the server
-======================================================================
+Document verification server: http://localhost:5000 (press CTRL+C to stop)
 ```
 
 **Keep this terminal window open** - the server needs to stay running!
@@ -51,7 +46,9 @@ http://localhost:5000
 
 The application will now have full functionality including the file generation features.
 
-## Using the New Features
+## Generating files
+
+> The two generator scripts, `Log_file_generator/system_logger.py` and `Malware_file_generator/malware_report.py`, are not part of this repository yet. Until you add them, the two buttons show a message that says so. Everything else works without them.
 
 ### Generate System Log
 
@@ -102,8 +99,8 @@ The malware report includes:
 
 **Solution:**
 1. Stop any other application using port 5000
-2. Or modify `server.py` to use a different port (change the last line)
-3. Also update the port in `app.js` (lines 564 and 617)
+2. Or start the server with another port, for example `PORT=5001 python server.py`
+3. Also update the port in `API_URL` in `frontend/app.js`
 
 ### Permission Errors (Malware Report)
 
@@ -115,10 +112,9 @@ The malware report includes:
 
 ## Development Mode
 
-The Flask server runs in debug mode by default, which means:
-- Automatic reloading when you modify code
-- Detailed error messages
-- **Not suitable for production use**
+Debug mode is off by default. To reload automatically while you edit the code, start the server with `FLASK_DEBUG=1`.
+
+The server listens on this computer only (`127.0.0.1`). Never combine debug mode with a public address.
 
 ## Stopping the Server
 
@@ -143,7 +139,3 @@ Generated files are saved in their respective directories:
 - Malware reports: `Malware_file_generator/malware_data_YYYY.MM.DD_HH-MM-SS.txt`
 
 The files remain on your local disk but the content is also sent to the browser for immediate use.
-
----
-
-**Happy Generating!**

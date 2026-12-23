@@ -88,12 +88,12 @@ const contractABI = [
 ];
 
 // Initialize when page loads
+const SEPOLIA_CHAIN_ID = 11155111;
+
 window.addEventListener('load', async () => {
-    console.log('=== Page loaded ===');
 
     // Check if MetaMask is installed
     if (typeof window.ethereum !== 'undefined') {
-        console.log('MetaMask is installed!');
     } else {
         alert('Please install MetaMask to use this application!\nVisit: https://metamask.io/');
     }
@@ -103,12 +103,6 @@ window.addEventListener('load', async () => {
 
     // Load saved contract address
     loadSavedContractAddress();
-
-    // Add detection for page reload
-    window.addEventListener('beforeunload', (e) => {
-        console.error('=== PAGE IS RELOADING ===');
-        console.trace('Reload triggered from:');
-    });
 });
 
 // Setup all event listeners
@@ -159,14 +153,13 @@ async function connectWallet() {
         document.getElementById('accountInfo').style.display = 'block';
 
         // Check if on Sepolia testnet
-        if (chainId !== 11155111n) {
+        if (Number(chainId) !== SEPOLIA_CHAIN_ID) {
             alert('Please switch to Sepolia Testnet in MetaMask!\n\nCurrent network: ' + networkName);
         }
 
         // Listen for account changes
         window.ethereum.on('accountsChanged', (accounts) => {
             if (accounts.length === 0) {
-                console.log('Please connect to MetaMask.');
             } else {
                 userAccount = accounts[0];
                 document.getElementById('accountAddress').textContent = userAccount;
@@ -182,6 +175,14 @@ async function connectWallet() {
         console.error('Error connecting to MetaMask:', error);
         alert('Failed to connect to MetaMask: ' + error.message);
     }
+}
+
+// File names and addresses come from the blockchain, where anyone can write them.
+// Escape them before they are placed in the page.
+function escapeHtml(value) {
+    const element = document.createElement('div');
+    element.textContent = value;
+    return element.innerHTML;
 }
 
 // Get network name from chain ID
@@ -281,8 +282,6 @@ async function uploadToBlockchain() {
             .addDocument(window.currentUploadFile.hash, window.currentUploadFile.name)
             .send({ from: userAccount });
 
-        console.log('Transaction result:', result);
-
         statusDiv.className = 'status-message success-message';
         statusDiv.innerHTML = `
             <strong>Success!</strong> Document uploaded to blockchain.<br>
@@ -362,8 +361,8 @@ async function verifyDocument() {
             resultDiv.className = 'status-message success-message';
             resultDiv.innerHTML = `
                 <strong>✓ VERIFIED!</strong> This document exists on the blockchain and has NOT been tampered with.<br><br>
-                <strong>Original File Name:</strong> ${doc.fileName}<br>
-                <strong>Uploaded By:</strong> ${doc.uploader}<br>
+                <strong>Original File Name:</strong> ${escapeHtml(doc.fileName)}<br>
+                <strong>Uploaded By:</strong> ${escapeHtml(doc.uploader)}<br>
                 <strong>Upload Date:</strong> ${date.toLocaleString()}<br>
                 <strong>Document Hash:</strong> ${window.currentVerifyFile.hash}
             `;
@@ -417,7 +416,7 @@ async function loadMyDocuments() {
 
             html += `
                 <div class="document-item">
-                    <p><strong>File Name:</strong> ${doc.fileName}</p>
+                    <p><strong>File Name:</strong> ${escapeHtml(doc.fileName)}</p>
                     <p><strong>Upload Date:</strong> ${date.toLocaleString()}</p>
                     <p><strong>Hash:</strong> <span class="hash-value">${hash}</span></p>
                 </div>
@@ -428,7 +427,7 @@ async function loadMyDocuments() {
 
     } catch (error) {
         console.error('Error loading documents:', error);
-        listDiv.innerHTML = '<p class="error-message">Error loading documents: ' + error.message + '</p>';
+        listDiv.innerHTML = '<p class="error-message">Error loading documents: ' + escapeHtml(error.message) + '</p>';
     }
 }
 
@@ -470,8 +469,6 @@ function loadSavedContractAddress() {
         if (web3 && web3.utils.isAddress(savedAddress)) {
             initializeContract(savedAddress);
         }
-
-        console.log('Loaded saved contract address:', savedAddress);
     }
 
     // Load and display contract address history
@@ -490,8 +487,6 @@ function initializeContract(address) {
 
         // Enable buttons
         document.getElementById('loadMyDocuments').disabled = false;
-
-        console.log('Contract initialized:', address);
     } catch (error) {
         console.error('Error initializing contract:', error);
     }
@@ -624,7 +619,6 @@ function selectContractAddress(address) {
 
     // If web3 is available, we could auto-save it
     // For now, just fill the input so user can click Save
-    console.log('Selected contract address:', address);
 }
 
 // Clear all contract address history
@@ -640,198 +634,92 @@ function clearContractAddressHistory() {
 
 // ========== FILE GENERATION FUNCTIONS ==========
 
+const API_URL = 'http://localhost:5000/api';
+
 // Generate system log file
-async function generateLogFile(event) {
-    console.log('generateLogFile called');
-
-    // Prevent any default behavior
-    if (event) {
-        event.preventDefault();
-        event.stopPropagation();
-    }
-
-    const statusDiv = document.getElementById('generateStatus');
-    const generateLogBtn = document.getElementById('generateLogBtn');
-
-    statusDiv.style.display = 'block';
-    statusDiv.className = 'status-message info-message';
-    statusDiv.textContent = 'Generating system log file... Please wait.';
-    generateLogBtn.disabled = true;
-
-    try {
-        console.log('Fetching log file from server...');
-        const response = await fetch('http://localhost:5000/api/generate-log', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        });
-
-        console.log('Response received:', response.status);
-        const data = await response.json();
-        console.log('Data parsed, file:', data.filename);
-
-        if (data.success) {
-            console.log('File generation successful');
-            statusDiv.className = 'status-message success-message';
-            statusDiv.innerHTML = `
-                <strong>Success!</strong> ${data.message}<br>
-                <strong>File:</strong> ${data.filename}<br>
-                <em>File automatically loaded in Upload Document section below.</em>
-            `;
-
-            console.log('Creating Blob and File objects...');
-            // Decode base64 content to binary
-            const binaryString = atob(data.content);
-            const bytes = new Uint8Array(binaryString.length);
-            for (let i = 0; i < binaryString.length; i++) {
-                bytes[i] = binaryString.charCodeAt(i);
-            }
-
-            // Create a File object from the binary data
-            const blob = new Blob([bytes], { type: 'text/plain' });
-            const file = new File([blob], data.filename, { type: 'text/plain' });
-            console.log('File object created:', file.name, file.size, 'bytes');
-
-            // Automatically load into upload section
-            console.log('Calling loadGeneratedFileToUpload...');
-            await loadGeneratedFileToUpload(file);
-            console.log('Returned from loadGeneratedFileToUpload');
-
-        } else {
-            statusDiv.className = 'status-message error-message';
-            statusDiv.textContent = 'Error: ' + data.error;
-        }
-
-    } catch (error) {
-        console.error('Error generating log file:', error);
-        statusDiv.className = 'status-message error-message';
-        statusDiv.innerHTML = `
-            <strong>Error:</strong> Could not connect to server.<br>
-            <em>Make sure the Flask server is running on port 5000.</em><br>
-            <em>Run: python server.py</em>
-        `;
-    } finally {
-        generateLogBtn.disabled = false;
-    }
+function generateLogFile() {
+    return generateFile('generate-log', 'generateLogBtn', 'Generating system log file... Please wait.');
 }
 
 // Generate malware report file
-async function generateMalwareReport(event) {
-    console.log('generateMalwareReport called');
+function generateMalwareReport() {
+    return generateFile(
+        'generate-malware-report',
+        'generateMalwareBtn',
+        'Generating malware report... This may take up to 60 seconds.'
+    );
+}
 
-    // Prevent any default behavior
-    if (event) {
-        event.preventDefault();
-        event.stopPropagation();
-    }
-
+// Ask the local server for a report and load it into the upload section
+async function generateFile(endpoint, buttonId, progressText) {
     const statusDiv = document.getElementById('generateStatus');
-    const generateMalwareBtn = document.getElementById('generateMalwareBtn');
+    const button = document.getElementById(buttonId);
 
     statusDiv.style.display = 'block';
     statusDiv.className = 'status-message info-message';
-    statusDiv.textContent = 'Generating malware report... This may take up to 60 seconds.';
-    generateMalwareBtn.disabled = true;
+    statusDiv.textContent = progressText;
+    button.disabled = true;
 
     try {
-        console.log('Fetching malware report from server...');
-        const response = await fetch('http://localhost:5000/api/generate-malware-report', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        });
-
-        console.log('Response received:', response.status);
+        const response = await fetch(`${API_URL}/${endpoint}`, { method: 'POST' });
         const data = await response.json();
-        console.log('Data parsed, file:', data.filename);
 
-        if (data.success) {
-            statusDiv.className = 'status-message success-message';
-            statusDiv.innerHTML = `
-                <strong>Success!</strong> ${data.message}<br>
-                <strong>File:</strong> ${data.filename}<br>
-                <em>File automatically loaded in Upload Document section below.</em>
-            `;
-
-            // Decode base64 content to binary
-            const binaryString = atob(data.content);
-            const bytes = new Uint8Array(binaryString.length);
-            for (let i = 0; i < binaryString.length; i++) {
-                bytes[i] = binaryString.charCodeAt(i);
-            }
-
-            // Create a File object from the binary data
-            const blob = new Blob([bytes], { type: 'text/plain' });
-            const file = new File([blob], data.filename, { type: 'text/plain' });
-
-            // Automatically load into upload section
-            await loadGeneratedFileToUpload(file);
-
-        } else {
+        if (!data.success) {
             statusDiv.className = 'status-message error-message';
-            statusDiv.innerHTML = `
-                <strong>Error:</strong> ${data.error}<br>
-                <em>Note: Malware report generation may require administrator privileges on Windows.</em>
-            `;
+            statusDiv.textContent = 'Error: ' + data.error;
+            return;
         }
 
-    } catch (error) {
-        console.error('Error generating malware report:', error);
-        statusDiv.className = 'status-message error-message';
+        statusDiv.className = 'status-message success-message';
         statusDiv.innerHTML = `
-            <strong>Error:</strong> Could not connect to server.<br>
-            <em>Make sure the Flask server is running on port 5000.</em><br>
-            <em>Run: python server.py</em>
+            <strong>Success!</strong> ${escapeHtml(data.message)}<br>
+            <strong>File:</strong> ${escapeHtml(data.filename)}<br>
+            The file is loaded in the Upload Document section below.
         `;
+
+        const bytes = Uint8Array.from(atob(data.content), (char) => char.charCodeAt(0));
+        await loadGeneratedFileToUpload(new File([bytes], data.filename, { type: 'text/plain' }));
+    } catch (error) {
+        console.error('Error generating file:', error);
+        statusDiv.className = 'status-message error-message';
+        statusDiv.textContent = 'Could not connect to the server. Start it with: python server.py';
     } finally {
-        generateMalwareBtn.disabled = false;
+        button.disabled = false;
     }
 }
 
 // Load generated file into upload document section
 async function loadGeneratedFileToUpload(file) {
     try {
-        console.log('loadGeneratedFileToUpload called with file:', file.name);
 
         // Update file name display
         document.getElementById('fileNameDisplay').textContent = file.name;
-        console.log('File name display updated');
 
         // Calculate hash
-        console.log('Starting hash calculation...');
         const hash = await calculateHash(file);
-        console.log('Hash calculated:', hash);
 
         // Display file info
         document.getElementById('uploadFileName').textContent = file.name;
         document.getElementById('uploadFileSize').textContent = formatFileSize(file.size);
         document.getElementById('uploadFileHash').textContent = hash;
         document.getElementById('uploadInfo').style.display = 'block';
-        console.log('File info displayed');
 
         // Store file info for later use
         window.currentUploadFile = {
             name: file.name,
             hash: hash
         };
-        console.log('File info stored in window.currentUploadFile');
 
         // Enable upload button
         document.getElementById('uploadBtn').disabled = false;
-        console.log('Upload button enabled');
 
         // Scroll to upload section after a brief delay to ensure DOM updates are complete
         setTimeout(() => {
             const uploadBtn = document.querySelector('#uploadBtn');
             if (uploadBtn) {
                 uploadBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                console.log('Scrolled to upload button');
             }
         }, 100);
-
-        console.log('loadGeneratedFileToUpload completed successfully');
 
     } catch (error) {
         console.error('Error loading generated file:', error);
