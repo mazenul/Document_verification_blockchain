@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+venv/
+.env
+log_file_*.txt
+malware_data_*.txt
+.vscode/
+.DS_Store

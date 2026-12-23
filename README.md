@@ -2,6 +2,8 @@
 
 A decentralized application (DApp) for verifying document authenticity using Ethereum blockchain technology. Upload documents, generate their cryptographic hash, and store it permanently on the blockchain to prove document integrity.
 
+![Application](docs/images/app.png)
+
 ## Features
 
 - **Document Upload:** Upload any file and store its SHA-256 hash on the blockchain
@@ -28,7 +30,7 @@ A decentralized application (DApp) for verifying document authenticity using Eth
 
 ### Frontend
 - **HTML5** - Structure
-- **CSS3** - Styling with gradient design
+- **CSS3** - Styling
 - **JavaScript** - Application logic
 - **Web3.js** - Blockchain interaction library
 
@@ -42,16 +44,11 @@ A decentralized application (DApp) for verifying document authenticity using Eth
 ## Project Structure
 
 ```
-New_Try/
-│
-├── DocumentVerification.sol     # Solidity smart contract
-├── index.html                   # Main HTML file
-├── style.css                    # CSS styling
-├── app.js                       # JavaScript + Web3.js integration
-│
-├── SETUP_INSTRUCTIONS.md        # Detailed setup guide
-├── QUICK_START.md               # Quick reference checklist
-└── README.md                    # This file
+├── contracts/DocumentVerification.sol   Solidity smart contract
+├── frontend/                            Web page, styling and Web3.js integration
+├── docs/                                Setup and troubleshooting guides
+├── server.py                            Local web server
+└── requirements.txt                     Python packages for the server
 ```
 
 ## Smart Contract Functions
@@ -88,41 +85,20 @@ New_Try/
 
 ### Quick Setup
 
-1. **Install MetaMask**
-   ```
-   Visit: https://metamask.io/
-   Install browser extension
-   Create wallet and save recovery phrase
+1. Install [MetaMask](https://metamask.io/), switch it to the Sepolia testnet and get free test ETH from a faucet.
+2. Open [Remix](https://remix.ethereum.org/), paste in `contracts/DocumentVerification.sol`, compile it and deploy it to Sepolia. Copy the contract address.
+3. Start the application:
+
+   ```bash
+   pip install -r requirements.txt
+   python server.py
    ```
 
-2. **Get Test ETH**
-   ```
-   Switch MetaMask to Sepolia Testnet
-   Visit: https://sepoliafaucet.com/
-   Get free Sepolia ETH
-   ```
+4. Open http://localhost:5000, connect MetaMask, and save the contract address under **Settings**.
 
-3. **Deploy Contract**
-   ```
-   Open: https://remix.ethereum.org/
-   Create file: DocumentVerification.sol
-   Paste contract code
-   Compile and deploy to Sepolia
-   Copy contract address
-   ```
+More detail: [setup guide](docs/setup.md), [quick checklist](docs/quick-start.md), [server guide](docs/server-setup.md) and [troubleshooting](docs/troubleshooting.md).
 
-4. **Run Application**
-   ```
-   Open project folder
-   Run with Live Server or Python HTTP server
-   Connect MetaMask
-   Paste contract address
-   Start uploading and verifying documents!
-   ```
-
-For detailed step-by-step instructions, see [SETUP_INSTRUCTIONS.md](SETUP_INSTRUCTIONS.md)
-
-For a quick checklist, see [QUICK_START.md](QUICK_START.md)
+> The **Generate System Log** and **Generate Malware Report** buttons need two scripts that are not in this repository yet. Uploading and verifying documents works without them.
 
 ## Usage Examples
 
@@ -141,8 +117,8 @@ For a quick checklist, see [QUICK_START.md](QUICK_START.md)
 2. Select the document to check
 3. Click "Verify on Blockchain"
 4. See result:
-   - ✓ **VERIFIED** - Document is authentic and unchanged
-   - ✗ **NOT VERIFIED** - Document not found or has been modified
+   - **VERIFIED** - Document is authentic and unchanged
+   - **NOT VERIFIED** - Document not found or has been modified
 
 ## Security Features
 
@@ -224,20 +200,15 @@ Potential improvements:
 **Problem:** Verification always fails
 - **Solution:** Make sure you're verifying the EXACT same file
 
-For more troubleshooting, see [SETUP_INSTRUCTIONS.md](SETUP_INSTRUCTIONS.md#troubleshooting)
+For more, see [docs/troubleshooting.md](docs/troubleshooting.md).
 
-## Contributing
+## Changes
 
-Want to improve this project? Ideas:
-- Add support for more file metadata
-- Implement batch processing
-- Create mobile-friendly UI
-- Add multi-language support
-- Optimize gas costs
+See [CHANGELOG.md](CHANGELOG.md) for what changed and why.
 
 ## License
 
-This project is open source and available for educational purposes.
+[MIT](LICENSE)
 
 ## Disclaimer
 
@@ -247,25 +218,3 @@ This project is open source and available for educational purposes.
 - Never share your MetaMask recovery phrase
 - Transactions on mainnet cost real money
 - No warranty or guarantee provided
-
-## Support
-
-Need help?
-1. Check [SETUP_INSTRUCTIONS.md](SETUP_INSTRUCTIONS.md)
-2. Review [QUICK_START.md](QUICK_START.md)
-3. Check browser console for errors (F12)
-4. Verify all prerequisites are met
-
-## Acknowledgments
-
-- **Ethereum** - Blockchain platform
-- **MetaMask** - Wallet provider
-- **Remix** - Smart contract IDE
-- **Web3.js** - JavaScript library
-- **Sepolia Testnet** - Test environment
-
----
-
-**Built with Ethereum • MetaMask • Solidity • Web3.js**
-
-**Happy Verifying!**

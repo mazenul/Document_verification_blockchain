@@ -8,19 +8,16 @@
 </head>
 <body>
     <!-- Hamburger Menu Icon -->
-    <div class="menu-icon" id="menuIcon">
-        <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </div>
+    <button type="button" class="menu-icon" id="menuIcon" aria-label="Open settings">
+        <span class="hamburger"><span></span><span></span><span></span></span>
+        Settings
+    </button>
 
     <!-- Side Menu -->
     <div class="side-menu" id="sideMenu">
         <div class="menu-header">
             <h3>Settings</h3>
-            <button type="button" class="close-btn" id="closeMenu">&times;</button>
+            <button type="button" class="close-btn" id="closeMenu" aria-label="Close settings">&times;</button>
         </div>
         <div class="menu-content">
             <div class="menu-section">
@@ -30,7 +27,7 @@
                     <p class="contract-value" id="currentContractAddress">Not Set</p>
                 </div>
                 <div class="contract-input-group">
-                    <input type="text" id="menuContractInput" placeholder="Enter contract address..." />
+                    <input type="text" id="menuContractInput" aria-label="Contract address" placeholder="Enter contract address..." />
                     <button type="button" id="saveContractBtn" class="btn btn-primary">Save</button>
                 </div>
                 <button type="button" id="clearContractBtn" class="btn btn-secondary">Clear Saved Address</button>
@@ -59,11 +56,9 @@
             <p class="description">Generate system log or malware report files for blockchain verification</p>
             <div class="generate-buttons">
                 <button type="button" id="generateLogBtn" class="btn btn-generate">
-                    <span class="btn-icon">📋</span>
                     Generate System Log
                 </button>
                 <button type="button" id="generateMalwareBtn" class="btn btn-generate">
-                    <span class="btn-icon">🛡️</span>
                     Generate Malware Report
                 </button>
             </div>
@@ -94,7 +89,7 @@
 
             <div class="form-group">
                 <label for="fileInput" class="file-label">
-                    <span class="file-icon">📄</span>
+                    <svg class="file-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z M14 3v4h4"/></svg>
                     <span id="fileNameDisplay">Choose a file...</span>
                     <input type="file" id="fileInput" accept="*/*" />
                 </label>
@@ -125,7 +120,7 @@
 
             <div class="form-group">
                 <label for="verifyFileInput" class="file-label">
-                    <span class="file-icon">🔍</span>
+                    <svg class="file-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 21 21"/></svg>
                     <span id="verifyFileNameDisplay">Choose a file to verify...</span>
                     <input type="file" id="verifyFileInput" accept="*/*" />
                 </label>
@@ -155,7 +150,7 @@
         </div>
 
         <footer>
-            <p>Built with Ethereum, MetaMask & Web3.js</p>
+            <p>Built with Ethereum, MetaMask &amp; Web3.js</p>
             <p class="warning">Make sure you're connected to Sepolia Testnet</p>
         </footer>
     </div>

@@ -14,7 +14,7 @@ Use this checklist to quickly set up and run your blockchain application.
 
 - [ ] Open Remix IDE at https://remix.ethereum.org/
 - [ ] Create new file: `DocumentVerification.sol`
-- [ ] Copy and paste contract code from your project folder
+- [ ] Copy and paste the code from `contracts/DocumentVerification.sol`
 - [ ] Click "Solidity Compiler" tab (3rd icon)
 - [ ] Click "Compile DocumentVerification.sol"
 - [ ] Click "Deploy & Run" tab (4th icon)
@@ -31,19 +31,19 @@ Use this checklist to quickly set up and run your blockchain application.
 - [ ] Install VS Code
 - [ ] Install "Live Server" extension by Ritwick Dey
 - [ ] Open project folder in VS Code
-- [ ] Right-click `index.html` → "Open with Live Server"
+- [ ] Right-click `frontend/index.html` → "Open with Live Server"
 
 ### Option B: Using Python
 - [ ] Open Command Prompt
-- [ ] Navigate to project folder: `cd C:\Users\imaze\Desktop\cse498R\New_Try`
+- [ ] Go to the frontend folder inside the project: `cd frontend`
 - [ ] Run: `python -m http.server 8000`
 - [ ] Open browser: http://localhost:8000
 
 ## Use the Application
 
 - [ ] Click "Connect MetaMask" and approve connection
-- [ ] Paste your contract address in the "Contract Address" field
-- [ ] Click "Set Contract"
+- [ ] Open "Settings" (top left) and paste your contract address
+- [ ] Click "Save"
 - [ ] Upload a test file
 - [ ] Click "Upload to Blockchain" and confirm in MetaMask
 - [ ] Wait for success message
@@ -93,4 +93,4 @@ Network: Sepolia Testnet
 
 ---
 
-For detailed instructions, see `SETUP_INSTRUCTIONS.md`
+For detailed instructions, see [setup.md](setup.md)

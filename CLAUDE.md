@@ -10,7 +10,7 @@ This is a blockchain-based document verification system with auxiliary Python ut
 
 ### Blockchain Component (Main Application)
 
-**Smart Contract (`DocumentVerification.sol`)**
+**Smart Contract (`contracts/DocumentVerification.sol`)**
 - Solidity 0.8.0 contract deployed on Ethereum Sepolia testnet
 - Stores document hashes with metadata (timestamp, uploader address, filename)
 - Key functions:
@@ -21,7 +21,7 @@ This is a blockchain-based document verification system with auxiliary Python ut
 - Uses mapping(string => Document) for hash storage and string[] array for tracking all hashes
 - Contract ABI is hardcoded in `app.js`
 
-**Frontend (`index.html`, `style.css`, `app.js`)**
+**Frontend (`frontend/index.html`, `frontend/style.css`, `frontend/app.js`)**
 - Single-page application using vanilla JavaScript and Web3.js 1.8.0
 - MetaMask integration for wallet connection and transaction signing
 - SHA-256 client-side hashing using Web Crypto API
@@ -38,6 +38,8 @@ This is a blockchain-based document verification system with auxiliary Python ut
 - Contract address persists via localStorage with key 'contractAddress'
 
 ### Python Utilities
+
+These two scripts are not in the repository yet. `server.py` runs them when they are present.
 
 **System Logger (`Log_file_generator/system_logger.py`)**
 - Generates timestamped system diagnostic logs
@@ -58,14 +60,14 @@ This is a blockchain-based document verification system with auxiliary Python ut
 
 **Local Development Server**
 ```bash
-# Using Python 3
-python -m http.server 8000
+# Full application, http://localhost:5000
+python server.py
 
-# Using Python 2
-python -m SimpleHTTPServer 8000
+# Frontend only
+cd frontend && python -m http.server 8000
 
 # Using VS Code Live Server extension (recommended)
-# Right-click index.html -> "Open with Live Server"
+# Right-click frontend/index.html -> "Open with Live Server"
 ```
 
 **Smart Contract Deployment**
@@ -141,18 +143,11 @@ python malware_report.py
 ## File Structure
 
 ```
-New_Try/
-├── DocumentVerification.sol      # Smart contract
-├── index.html                    # Frontend HTML
-├── style.css                     # Gradient purple theme styling
-├── app.js                        # Web3 integration logic
-├── README.md                     # Comprehensive documentation
-├── SETUP_INSTRUCTIONS.md         # Step-by-step deployment guide
-├── QUICK_START.md                # Checklist for quick setup
-├── Log_file_generator/
-│   └── system_logger.py          # System diagnostics utility
-└── Malware_file_generator/
-    └── malware_report.py         # Security analysis utility
+├── contracts/DocumentVerification.sol   # Smart contract
+├── frontend/                            # index.html, style.css, app.js
+├── docs/                                # Setup, quick start, server, troubleshooting
+├── server.py                            # Flask server for the frontend and the generators
+└── requirements.txt
 ```
 
 ## Common Gotchas

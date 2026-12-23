@@ -140,7 +140,7 @@ Remix is an online IDE for Solidity smart contracts.
    - Press Enter
 
 3. **Copy Smart Contract Code**
-   - Open the file `DocumentVerification.sol` in your project folder
+   - Open the file `contracts/DocumentVerification.sol`
    - Copy ALL the code
    - Paste it into Remix editor (right side)
    - The code should appear without errors
@@ -201,14 +201,14 @@ Remix is an online IDE for Solidity smart contracts.
 
 3. **Open Project Folder**
    - In VS Code, click File → Open Folder
-   - Navigate to: `C:\Users\imaze\Desktop\cse498R\New_Try`
+   - Choose the project folder
    - Click "Select Folder"
 
 4. **Start Live Server**
-   - Right-click on `index.html` in the file explorer
+   - Right-click on `frontend/index.html` in the file explorer
    - Click "Open with Live Server"
    - Your browser will automatically open the application
-   - URL will be something like: http://127.0.0.1:5500/index.html
+   - URL will be something like: http://127.0.0.1:5500/frontend/index.html
 
 ### Method 2: Using Python HTTP Server
 
@@ -218,7 +218,7 @@ Remix is an online IDE for Solidity smart contracts.
 
 2. **Navigate to Project Folder**
    ```
-   cd C:\Users\imaze\Desktop\cse498R\New_Try
+   cd path/to/project/frontend
    ```
 
 3. **Start Server**
@@ -237,7 +237,7 @@ Remix is an online IDE for Solidity smart contracts.
 
 ### Method 3: Direct File Open (Not Recommended)
 
-- Simply double-click `index.html`
+- Simply double-click `frontend/index.html`
 - Note: Some features might not work due to CORS restrictions
 
 ---
@@ -265,9 +265,9 @@ Remix is an online IDE for Solidity smart contracts.
 ### B. Set Contract Address
 
 1. **Paste Contract Address**
-   - Find the "Smart Contract Configuration" section
+   - Click "Settings" at the top left
    - Paste the contract address you saved from Remix
-   - Click "Set Contract"
+   - Click "Save"
    - You should see: "Contract connected successfully!"
 
 ### C. Upload a Document to Blockchain
@@ -402,19 +402,6 @@ Remix is an online IDE for Solidity smart contracts.
 - **Transparent:** Anyone can verify
 - **Decentralized:** No single authority controls it
 - **Timestamped:** Proves when document was uploaded
-
----
-
-## Project File Structure
-
-```
-New_Try/
-├── DocumentVerification.sol    (Smart contract - deploy to Remix)
-├── index.html                  (Frontend HTML)
-├── style.css                   (Styling)
-├── app.js                      (Web3 integration)
-└── SETUP_INSTRUCTIONS.md       (This file)
-```
 
 ---
 
